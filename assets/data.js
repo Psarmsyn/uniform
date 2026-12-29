@@ -581,15 +581,15 @@ window.SOMW_DATA=[
   "date": "2027-10-17",
   "img": "image42",
   "brothers": "White shirt, purple pants, matching tie (to be given) on black polished shoes",
-  "sisters": "Wine uniform dress on black comfortable heels",
+  "sisters": "Purple uniform dress on black comfortable heels",
   "note": "The brothers’ matching tie is still to be given. Plain purple is an example.",
   "colors": [
    "#fafafb",
-   "#811c3e"
+   "#6a2fa8"
   ],
   "fields": [
    "#d9c6ef",
-   "#e6c0cb"
+   "#e8dcf5"
   ]
  },
  {

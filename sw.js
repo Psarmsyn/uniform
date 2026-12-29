@@ -1,5 +1,5 @@
 // SOMW Uniform service worker: offline app shell + Sunday reminders.
-const V = 'somw-v8';
+const V = 'somw-v9';
 const CORE = [
   './', 'index.html', 'assets/app.css', 'assets/app.js', 'assets/data.js',
   'assets/img/cover.webp', 'assets/icon-192.png', 'assets/badge-96.png', 'manifest.webmanifest'
