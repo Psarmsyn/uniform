@@ -59,7 +59,7 @@ export function reminder(e, daysLeft) {
   const [, m, d] = e.date.split('-').map(Number);
   const day = `${d} ${MONTHS[m - 1]}`;
   return {
-    title: daysLeft ? `${daysLeft} days to Sunday ${day}` : `Sunday ${day}: uniform reminder`,
+    title: daysLeft === 1 ? `Tomorrow: Sunday ${day}` : daysLeft ? `${daysLeft} days to Sunday ${day}` : `Sunday ${day}: uniform reminder`,
     body: e.brothers
       ? `Brothers: ${clip(e.brothers)}\nSisters: ${clip(e.sisters)}`
       : clip(e.event, 120),

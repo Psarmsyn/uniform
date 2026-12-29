@@ -1,10 +1,10 @@
-// Runs daily (see vercel.json). If a Sunday on the roster is 5, 3 or 2 days away
+// Runs daily (see vercel.json). If a Sunday on the roster is 5, 3, 2 or 1 day away
 // (Lagos time), send its uniform to every subscribed device.
 // Manual check:  GET /api/cron?dry=1&today=2027-01-12  with  Authorization: Bearer $CRON_SECRET
 import { list, get, del } from '@vercel/blob';
 import { schedule, lagosDate, addDays, reminder, sendTo } from './_lib.js';
 
-const DAYS_BEFORE = [5, 3, 2];   // Tuesday, Thursday, Friday
+const DAYS_BEFORE = [5, 3, 2, 1];   // Tuesday, Thursday, Friday, Saturday
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
