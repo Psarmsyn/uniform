@@ -117,7 +117,7 @@ window.SOMW_DATA=[
   "date": "2027-02-28",
   "img": "image10",
   "brothers": "White shirt, carton color pants, yellow uniform check tie on coffee brown shoes",
-  "sisters": "White busy shirt tucked into uniform carton color skirt on carton color comfortable heels",
+  "sisters": "White busy shirt tucked into uniform carton color skirt on nude comfortable heels",
   "colors": [
    "#fafafb",
    "#c89a63"
