@@ -2,7 +2,7 @@
   "id": "/",
   "name": "SOMW Uniform 2027",
   "short_name": "SOMW Uniform",
-  "description": "What to wear every Sunday in 2027, with reminders 5, 3, 2 and 1 day before.",
+  "description": "What to wear every Sunday in 2027, with reminders.",
   "lang": "en-NG",
   "start_url": "/?source=app",
   "scope": "/",
