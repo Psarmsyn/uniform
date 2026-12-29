@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOMW Uniform · 2027</title>
+<meta name="description" content="SOMW choir uniform roster for every Sunday, January to October 2027.">
+<meta name="theme-color" content="#f3efe8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SOMW Uniform">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span class="brand-txt"><b>SOMW</b><small>Choir Uniform · 2027</small></span>
+    </div>
+    <button class="icon-btn" id="shareBtn" aria-label="Share this Sunday">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- NEXT SUNDAY -->
+    <section class="view is-active" id="view-next" aria-label="Upcoming Sunday"></section>
+
+    <!-- MONTHS -->
+    <section class="view" id="view-months" aria-label="Sundays by month">
+      <div class="months-head">
+        <p class="eyebrow">Jan — Oct 2027</p>
+        <h1 class="display">The <em>roster</em></h1>
+      </div>
+      <nav class="month-chips" id="monthChips" aria-label="Months"></nav>
+      <div class="month-stage" id="monthStage"></div>
+    </section>
+
+    <!-- RULES -->
+    <section class="view" id="view-rules" aria-label="Rules and notes"></section>
+  </main>
+
+  <!-- Detail sheet -->
+  <div class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet-scrim" data-close></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Sunday uniform">
+      <div class="sheet-grab" data-close><span></span></div>
+      <button class="icon-btn sheet-x" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
+
+  <nav class="tabbar" aria-label="Main">
+    <button class="tab is-active" data-view="next">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.1 5.6.7-4.1 3.9 1 5.5L12 15.6 7.1 18.2l1-5.5L4 8.8l5.6-.7z"/></svg>
+      <span>Sunday</span>
+    </button>
+    <button class="tab" data-view="months">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      <span>Roster</span>
+    </button>
+    <button class="tab" data-view="rules">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>Guide</span>
+    </button>
+    <span class="tab-ink" aria-hidden="true"></span>
+  </nav>
+
+  <div class="toast" id="toast" role="status"></div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
