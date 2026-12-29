@@ -117,14 +117,14 @@ window.SOMW_DATA=[
   "date": "2027-02-28",
   "img": "image10",
   "brothers": "White shirt, carton color pants, yellow uniform check tie on coffee brown shoes",
-  "sisters": "White busy shirt tucked into uniform nude skirt on nude comfortable heels",
+  "sisters": "White busy shirt tucked into uniform carton color skirt on carton color comfortable heels",
   "colors": [
    "#fafafb",
-   "#e3c4a3"
+   "#c89a63"
   ],
   "fields": [
    "#f3e2a6",
-   "#ecdcc6"
+   "#e9d2b2"
   ]
  },
  {
@@ -215,7 +215,7 @@ window.SOMW_DATA=[
   "date": "2027-04-18",
   "img": "image17",
   "brothers": "Black complete suit, pink shirt, pink tie on black polished shoes",
-  "sisters": "Pink corporate dress, on black comfortable heels",
+  "sisters": "Pink dress on black comfortable heels",
   "colors": [
    "#222126",
    "#fe93bb"
@@ -231,11 +231,11 @@ window.SOMW_DATA=[
   "brothers": "Cream shirt (New), navy blue pants on navy blue polished shoes on navy blue tie",
   "sisters": "Yellow blouse, navy blue skirt on red comfortable heels",
   "colors": [
-   "#fee136",
+   "#efe3c4",
    "#fee236"
   ],
   "fields": [
-   "#f6e38f",
+   "#f1ead8",
    "#c9d3e8"
   ]
  },
