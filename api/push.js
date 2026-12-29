@@ -16,7 +16,7 @@ export default async function handler(req, res) {
     if (!validSubscription(subscription)) return res.status(400).json({ error: 'Invalid subscription' });
     const hello = await sendTo(subscription, {
       title: 'Reminders are on',
-      body: 'We’ll send you the uniform 5 days before every Sunday.',
+      body: 'We’ll send you the uniform 5, 3 and 2 days before every Sunday.',
       url: '/',
       tag: 'welcome'
     });

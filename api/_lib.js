@@ -55,16 +55,16 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const clip = (t, n = 70) => (t.length > n ? t.slice(0, n).replace(/[\s,]+\S*$/, '') + '…' : t);
 
 // The reminder that goes out five days before a Sunday.
-export function reminder(e) {
+export function reminder(e, daysLeft) {
   const [, m, d] = e.date.split('-').map(Number);
   const day = `${d} ${MONTHS[m - 1]}`;
   return {
-    title: `Sunday ${day}: uniform reminder`,
+    title: daysLeft ? `${daysLeft} days to Sunday ${day}` : `Sunday ${day}: uniform reminder`,
     body: e.brothers
       ? `Brothers: ${clip(e.brothers)}\nSisters: ${clip(e.sisters)}`
       : clip(e.event, 120),
     url: '/#' + e.date,
-    tag: 'sunday-' + e.date
+    tag: 'sunday-' + e.date + (daysLeft ? '-' + daysLeft : '')
   };
 }
 

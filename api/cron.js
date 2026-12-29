@@ -1,10 +1,10 @@
-// Runs daily (see vercel.json). If a Sunday on the roster is exactly 5 days away
+// Runs daily (see vercel.json). If a Sunday on the roster is 5, 3 or 2 days away
 // (Lagos time), send its uniform to every subscribed device.
 // Manual check:  GET /api/cron?dry=1&today=2027-01-12  with  Authorization: Bearer $CRON_SECRET
 import { list, get, del } from '@vercel/blob';
 import { schedule, lagosDate, addDays, reminder, sendTo } from './_lib.js';
 
-const DAYS_BEFORE = 5;
+const DAYS_BEFORE = [5, 3, 2];   // Tuesday, Thursday, Friday
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -12,13 +12,17 @@ export default async function handler(req, res) {
 
   const q = req.query || {};
   const today = /^\d{4}-\d{2}-\d{2}$/.test(q.today || '') ? q.today : lagosDate();
-  const target = addDays(today, DAYS_BEFORE);
-  const sunday = schedule().find(e => e.date === target);
+  const data = schedule();
+  let sunday, daysLeft, target;
+  for (const n of DAYS_BEFORE) {
+    const t = addDays(today, n), e = data.find(x => x.date === t);
+    if (e) { sunday = e; daysLeft = n; target = t; break; }
+  }
   const dry = q.dry === '1';
-  if (!sunday) return res.status(200).json({ today, target, sent: 0, note: `No Sunday ${DAYS_BEFORE} days from today` });
+  if (!sunday) return res.status(200).json({ today, sent: 0, note: `No Sunday ${DAYS_BEFORE.join(', ')} days from today` });
 
-  const payload = reminder(sunday);
-  const result = { today, target, dry, total: 0, sent: 0, removed: 0, failed: 0 };
+  const payload = reminder(sunday, daysLeft);
+  const result = { today, target, daysLeft, dry, total: 0, sent: 0, removed: 0, failed: 0 };
 
   let cursor;
   do {

@@ -122,7 +122,7 @@
       ${STANDALONE ? '' : `<button class="act" data-install>
         <span class="ic dl">${I_DL}</span><span class="ask-t"><b>Install the app</b><small>Add SOMW Uniform to your home screen</small></span>${GO}</button>`}
       <button class="act" data-remind role="switch" aria-checked="${REMIND}">
-        <span class="ic bell">${I_BELL}</span><span class="ask-t"><b>Sunday reminders</b><small>The uniform, 5 days before each Sunday</small></span><span class="switch" aria-hidden="true"></span></button>
+        <span class="ic bell">${I_BELL}</span><span class="ask-t"><b>Sunday reminders</b><small>The uniform, 5, 3 and 2 days before</small></span><span class="switch" aria-hidden="true"></span></button>
       <a class="act" href="${waLink(e)}" target="_blank" rel="noopener">
         <span class="ic wa">${WA_ICON}</span><span class="ask-t"><b>${e ? 'Questions about this uniform?' : 'Any question about the uniform?'}</b><small>${e ? 'Chat with the uniform team on WhatsApp' : 'WhatsApp · 0708 825 3228'}</small></span>${GO}</a>
     </div>`;
