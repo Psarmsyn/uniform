@@ -108,6 +108,105 @@
       <span class="ask-t"><b>${title}</b><small>${sub}</small></span>
       <svg class="ask-go" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
     </a>`;
+  // ---------- install + reminders ----------
+  const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const PUSH_OK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  let REMIND = false, deferredPrompt = null;
+  const I_DL = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7M9 11.8l3 3 3-3"/></svg>';
+  const I_BELL = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>';
+  const GO = '<svg class="ask-go" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+
+  function acts(e) {
+    return `<div class="acts">
+      ${STANDALONE ? '' : `<button class="act" data-install>
+        <span class="ic dl">${I_DL}</span><span class="ask-t"><b>Install the app</b><small>Add SOMW Uniform to your home screen</small></span>${GO}</button>`}
+      <button class="act" data-remind role="switch" aria-checked="${REMIND}">
+        <span class="ic bell">${I_BELL}</span><span class="ask-t"><b>Sunday reminders</b><small>The uniform, 5 days before each Sunday</small></span><span class="switch" aria-hidden="true"></span></button>
+      <a class="act" href="${waLink(e)}" target="_blank" rel="noopener">
+        <span class="ic wa">${WA_ICON}</span><span class="ask-t"><b>${e ? 'Questions about this uniform?' : 'Any question about the uniform?'}</b><small>${e ? 'Chat with the uniform team on WhatsApp' : 'WhatsApp · 0708 825 3228'}</small></span>${GO}</a>
+    </div>`;
+  }
+  function paintRemind() { $$('[data-remind]').forEach(b => b.setAttribute('aria-checked', REMIND)); }
+
+  const b64 = s => { const p = '='.repeat((4 - s.length % 4) % 4); const r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+  async function toggleReminders() {
+    if (!PUSH_OK) {
+      if (IOS && !STANDALONE) return help('remind');
+      return toast('This browser can’t show reminders');
+    }
+    const reg = await navigator.serviceWorker.ready;
+    const btns = $$('[data-remind]'); btns.forEach(b => b.classList.add('busy'));
+    try {
+      const existing = await reg.pushManager.getSubscription();
+      if (REMIND && existing) {
+        await fetch('/api/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'unsubscribe', endpoint: existing.endpoint }) }).catch(() => {});
+        await existing.unsubscribe();
+        REMIND = false; paintRemind(); toast('Reminders off');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') return toast('Notifications are blocked. Allow them in your settings.');
+      const { publicKey } = await (await fetch('/api/push')).json();
+      const sub = existing || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(publicKey) });
+      const r = await fetch('/api/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'subscribe', subscription: sub.toJSON() }) });
+      if (!r.ok) throw new Error('subscribe failed');
+      REMIND = true; paintRemind(); toast('Reminders on. Check your notifications.');
+      buzz([8, 40, 8]);
+    } catch (err) {
+      toast('Couldn’t turn on reminders. Try again.');
+    } finally { btns.forEach(b => b.classList.remove('busy')); }
+  }
+
+  async function install() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      if (outcome === 'accepted') $('#installBar').classList.remove('show');
+      return;
+    }
+    help(IOS ? 'ios' : 'other');
+  }
+  addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); deferredPrompt = e;
+    maybeShowBar();
+  });
+  addEventListener('appinstalled', () => { $('#installBar').classList.remove('show'); $$('[data-install]').forEach(b => b.remove()); toast('Installed. Find SOMW Uniform on your home screen.'); });
+
+  function maybeShowBar() {
+    if (STANDALONE) return;
+    const closed = store.get('barClosed', 0);
+    if (Date.now() - closed < 14 * 864e5) return;
+    if (!IOS && !deferredPrompt) return;
+    setTimeout(() => $('#installBar').classList.add('show'), 2500);
+  }
+
+  const SHARE_I = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg>';
+  const PLUS_I = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
+  function help(kind) {
+    const el = $('#help');
+    if (!kind) { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); return; }
+    const ios = [
+      `Tap ${SHARE_I} <b>Share</b> in Safari’s toolbar.`,
+      `Scroll down and tap ${PLUS_I} <b>Add to Home Screen</b>.`,
+      'Open <b>SOMW Uniform</b> from your home screen.'
+    ];
+    const steps = kind === 'other'
+      ? ['Open your browser menu <b>⋮</b>.', 'Tap <b>Install app</b> or <b>Add to Home screen</b>.', 'Open <b>SOMW Uniform</b> from your home screen.']
+      : ios;
+    const title = kind === 'remind' ? 'Get reminders on iPhone' : 'Install SOMW Uniform';
+    const lead = kind === 'remind'
+      ? 'On iPhone, reminders work once the app is on your home screen. It takes a few seconds.'
+      : 'Keep the roster one tap away, even without data.';
+    $('#helpBody').innerHTML = `<img class="help-ic" src="assets/icon-192.png" alt="" width="64" height="64">
+      <h2>${title}</h2><p class="lead">${lead}</p>
+      <ol>${steps.map(t => `<li>${t}</li>`).join('')}</ol>
+      ${kind === 'remind' ? '<p class="fine">Then turn on <b>Sunday reminders</b> inside the app.</p>' : ''}
+      <button class="help-ok" data-help-close>Got it</button>`;
+    el.classList.add('open'); el.setAttribute('aria-hidden', 'false');
+  }
+
   const progText = (n, t) => n === t ? 'All set' : n ? `${n} of ${t} ready` : `${t} pieces`;
 
   function who(e, w) {
@@ -131,7 +230,7 @@
     const notes = [e.note, e.date === '2027-01-03' && 'Colours and styles shown are examples.'].filter(Boolean);
     return `<div class="kit">${e.brothers ? order.map(w => who(e, w)).join('') : eventBlock(e)}</div>
       ${notes.length ? `<div class="notes">${notes.map(n => `<p class="note">${esc(n)}</p>`).join('')}</div>` : ''}
-      ${ask(e, 'Questions about this uniform?', 'Chat with the uniform team on WhatsApp')}`;
+      ${acts(e)}`;
   }
   function whenHTML(e, inSheet) {
     const away = !inSheet && e.i !== HOME.i;
@@ -308,7 +407,7 @@
         <div class="group">${RULES.map(r => `<div class="rule"><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('')}</div>
         <div class="sec tbc-h"><h2>Still to be confirmed</h2></div>
         <div class="group">${TBC.map(t => `<div class="trow"><span class="dt">${t[0]}</span><span><b>${t[1]}</b><small>${t[2]}</small></span><em>${t[3]}</em></div>`).join('')}</div>
-        ${ask(null, 'Any question about the uniform?', 'Chat on WhatsApp · 0708 825 3228')}
+        ${acts(null)}
         <p class="amen">God bless us all as we comply.</p>
       </div>`;
   }
@@ -334,6 +433,10 @@
     if (!fromPop && history.state && history.state.sheet != null) history.back();
   }
   addEventListener('popstate', () => closeSheet(true));
+  addEventListener('hashchange', () => {           // e.g. tapping a reminder while the app is open
+    const i = DATA.findIndex(x => x.date === location.hash.slice(1));
+    if (i > -1 && open !== DATA[i]) { if (open) closeSheet(true); openSheet(i); }
+  });
   { // drag the sheet down to close (phones)
     const panel = $('.panel', sheet), body = $('#sheetBody');
     let y0 = null, x0 = 0, dy = 0;
@@ -385,6 +488,10 @@
     if (home) { const det = home.closest('.detail'); return setLook(det, HOME.i, HOME.i > +det.dataset.i ? 1 : -1); }
     if (t.closest('[data-close]')) return closeSheet();
     if (t.closest('#shareBtn')) return share();
+    if (t.closest('[data-install]')) return install();
+    if (t.closest('[data-remind]')) return toggleReminders();
+    if (t.closest('[data-help-close]')) return help(false);
+    if (t.closest('[data-bar-close]')) { store.set('barClosed', Date.now()); return $('#installBar').classList.remove('show'); }
     const fb = t.closest('.seg button');
     if (fb) {
       const f = fb.dataset.f; store.set('focus', f);
@@ -456,6 +563,11 @@
   showView(VIEWS.includes(h) ? h : deep ? 'months' : 'next', false);
   if (deep) { cur = deep.m; renderMonth(0); openSheet(deep.i); }
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    navigator.serviceWorker.register('sw.js').then(async reg => {
+      if (!PUSH_OK || Notification.permission !== 'granted') return;
+      const sub = await reg.pushManager.getSubscription();
+      REMIND = !!sub; paintRemind();
+    }).catch(() => {});
   }
+  if (IOS) maybeShowBar();
 }

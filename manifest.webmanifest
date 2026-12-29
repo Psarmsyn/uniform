@@ -1,13 +1,23 @@
 {
+  "id": "/",
   "name": "SOMW Uniform 2027",
   "short_name": "SOMW Uniform",
-  "start_url": "./",
-  "scope": "./",
+  "description": "What to wear every Sunday in 2027, with reminders 5 days before.",
+  "lang": "en-NG",
+  "start_url": "/?source=app",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "orientation": "portrait",
+  "background_color": "#f3f2ef",
   "theme_color": "#ffffff",
+  "categories": ["lifestyle", "productivity"],
   "icons": [
-    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "This Sunday", "url": "/?source=shortcut", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Roster", "url": "/#months", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] }
   ]
 }

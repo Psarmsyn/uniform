@@ -17,6 +17,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="application-name" content="SOMW Uniform">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=DM+Sans:opsz,wght@9..40,400..600&display=swap" rel="stylesheet">
@@ -88,6 +89,20 @@
     <span>Guide</span>
   </button>
 </nav>
+
+<div class="installbar" id="installBar" role="region" aria-label="Install the app">
+  <img src="assets/icon-192.png" alt="" width="40" height="40">
+  <span><b>SOMW Uniform</b><small>Install for reminders and offline use</small></span>
+  <button class="ib-go" data-install>Install</button>
+  <button class="ib-x" data-bar-close aria-label="Not now">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+</div>
+
+<div class="help" id="help" aria-hidden="true">
+  <div class="scrim" data-help-close></div>
+  <div class="help-card" role="dialog" aria-modal="true" aria-label="How to install" id="helpBody"></div>
+</div>
 
 <div class="toast" id="toast" role="status"></div>
 

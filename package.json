@@ -1,0 +1,12 @@
+{
+  "name": "somw-uniform",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.1",
+    "web-push": "4.0.0"
+  }
+}
