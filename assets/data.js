@@ -8,6 +8,10 @@ window.SOMW_DATA=[
   "colors": [
    "#25589b",
    "#7f1b3d"
+  ],
+  "fields": [
+   "#c3d3ef",
+   "#efd9a0"
   ]
  },
  {
@@ -19,6 +23,10 @@ window.SOMW_DATA=[
   "colors": [
    "#98949c",
    "#98959d"
+  ],
+  "fields": [
+   "#d9cdea",
+   "#ecdcb8"
   ]
  },
  {
@@ -29,6 +37,10 @@ window.SOMW_DATA=[
   "colors": [
    "#222126",
    "#222126"
+  ],
+  "fields": [
+   "#e6c4cb",
+   "#f6dde3"
   ]
  },
  {
@@ -39,6 +51,10 @@ window.SOMW_DATA=[
   "colors": [
    "#fafafb",
    "#fee236"
+  ],
+  "fields": [
+   "#c9d3e6",
+   "#f8e48a"
   ]
  },
  {
@@ -49,6 +65,10 @@ window.SOMW_DATA=[
   "colors": [
    "#b9dbf7",
    "#fe94bc"
+  ],
+  "fields": [
+   "#cfe3f5",
+   "#f7c8d9"
   ]
  },
  {
@@ -59,6 +79,10 @@ window.SOMW_DATA=[
   "colors": [
    "#224d9c",
    "#e3e3e5"
+  ],
+  "fields": [
+   "#c3d2ef",
+   "#e2e9f6"
   ]
  },
  {
@@ -69,6 +93,10 @@ window.SOMW_DATA=[
   "colors": [
    "#1c2a51",
    "#1b2a51"
+  ],
+  "fields": [
+   "#ecc3bd",
+   "#c7cfe3"
   ]
  },
  {
@@ -79,6 +107,10 @@ window.SOMW_DATA=[
   "colors": [
    "#969aa1",
    "#969aa2"
+  ],
+  "fields": [
+   "#e3c8cc",
+   "#d9dade"
   ]
  },
  {
@@ -89,6 +121,10 @@ window.SOMW_DATA=[
   "colors": [
    "#fafafb",
    "#e3c4a3"
+  ],
+  "fields": [
+   "#f3e2a6",
+   "#ecdcc6"
   ]
  },
  {
@@ -99,6 +135,10 @@ window.SOMW_DATA=[
   "colors": [
    "#bce0c2",
    "#109369"
+  ],
+  "fields": [
+   "#d3ecd8",
+   "#a9dcc2"
   ]
  },
  {
@@ -109,6 +149,10 @@ window.SOMW_DATA=[
   "colors": [
    "#222126",
    "#222127"
+  ],
+  "fields": [
+   "#d9cbe8",
+   "#ebe2f6"
   ]
  },
  {
@@ -119,6 +163,10 @@ window.SOMW_DATA=[
   "colors": [
    "#b9dbf8",
    "#222126"
+  ],
+  "fields": [
+   "#d2e5f5",
+   "#eaddd0"
   ]
  },
  {
@@ -129,6 +177,10 @@ window.SOMW_DATA=[
   "colors": [
    "#9b2128",
    "#fafafb"
+  ],
+  "fields": [
+   "#efc2b6",
+   "#f1ead9"
   ]
  },
  {
@@ -139,6 +191,10 @@ window.SOMW_DATA=[
   "colors": [
    "#342115",
    "#fef5d3"
+  ],
+  "fields": [
+   "#dcc6b0",
+   "#f4ecd2"
   ]
  },
  {
@@ -149,6 +205,10 @@ window.SOMW_DATA=[
   "colors": [
    "#212025",
    "#341f13"
+  ],
+  "fields": [
+   "#f2e2a8",
+   "#dcc3ad"
   ]
  },
  {
@@ -159,6 +219,10 @@ window.SOMW_DATA=[
   "colors": [
    "#222126",
    "#fe93bb"
+  ],
+  "fields": [
+   "#ecd3dc",
+   "#f7c5d6"
   ]
  },
  {
@@ -169,6 +233,10 @@ window.SOMW_DATA=[
   "colors": [
    "#fee136",
    "#fee236"
+  ],
+  "fields": [
+   "#f6e38f",
+   "#c9d3e8"
   ]
  },
  {
@@ -179,6 +247,10 @@ window.SOMW_DATA=[
   "colors": [
    "#222126",
    "#e9b027"
+  ],
+  "fields": [
+   "#e9dcb0",
+   "#f2d27c"
   ]
  },
  {
@@ -189,6 +261,10 @@ window.SOMW_DATA=[
   "colors": [
    "#1c2a52",
    "#c79a6d"
+  ],
+  "fields": [
+   "#c8d1e6",
+   "#e8d6be"
   ]
  },
  {
@@ -200,6 +276,10 @@ window.SOMW_DATA=[
   "colors": [
    "#979aa2",
    "#818186"
+  ],
+  "fields": [
+   "#dcdde1",
+   "#f7e48c"
   ]
  },
  {
@@ -210,6 +290,10 @@ window.SOMW_DATA=[
   "colors": [
    "#6a3599",
    "#222126"
+  ],
+  "fields": [
+   "#d8c6ec",
+   "#ebe1f6"
   ]
  },
  {
@@ -220,6 +304,10 @@ window.SOMW_DATA=[
   "colors": [
    "#9699a1",
    "#9799a0"
+  ],
+  "fields": [
+   "#d6dbe2",
+   "#e6e1d8"
   ]
  },
  {
@@ -230,6 +318,10 @@ window.SOMW_DATA=[
   "colors": [
    "#faf9fb",
    "#51846e"
+  ],
+  "fields": [
+   "#efece4",
+   "#bfe2cc"
   ]
  },
  {
@@ -240,6 +332,10 @@ window.SOMW_DATA=[
   "colors": [
    "#1c2a52",
    "#3463d3"
+  ],
+  "fields": [
+   "#c6cfe4",
+   "#bccff5"
   ]
  },
  {
@@ -250,6 +346,10 @@ window.SOMW_DATA=[
   "colors": [
    "#222126",
    "#212126"
+  ],
+  "fields": [
+   "#f5d3df",
+   "#e8c6cf"
   ]
  },
  {
@@ -260,6 +360,10 @@ window.SOMW_DATA=[
   "colors": [
    "#e3c4a3",
    "#6b359b"
+  ],
+  "fields": [
+   "#eadcc8",
+   "#d6c3ee"
   ]
  },
  {
@@ -270,6 +374,10 @@ window.SOMW_DATA=[
   "colors": [
    "#bce0c2",
    "#0f9369"
+  ],
+  "fields": [
+   "#d4ecd9",
+   "#addfc5"
   ]
  },
  {
@@ -280,6 +388,10 @@ window.SOMW_DATA=[
   "colors": [
    "#9699a1",
    "#212025"
+  ],
+  "fields": [
+   "#d9dbe0",
+   "#e2d6f3"
   ]
  },
  {
@@ -290,6 +402,10 @@ window.SOMW_DATA=[
   "colors": [
    "#222126",
    "#fafafb"
+  ],
+  "fields": [
+   "#e4c2ca",
+   "#efd3da"
   ]
  },
  {
@@ -300,6 +416,10 @@ window.SOMW_DATA=[
   "colors": [
    "#1c2a51",
    "#1c2a52"
+  ],
+  "fields": [
+   "#c7cfe3",
+   "#d6dcec"
   ]
  },
  {
@@ -310,6 +430,10 @@ window.SOMW_DATA=[
   "colors": [
    "#342115",
    "#fef5d3"
+  ],
+  "fields": [
+   "#dcc5ae",
+   "#f3ebcf"
   ]
  },
  {
@@ -320,6 +444,10 @@ window.SOMW_DATA=[
   "colors": [
    "#b9dbf7",
    "#fe94bc"
+  ],
+  "fields": [
+   "#cfe2f5",
+   "#f7c8d9"
   ]
  },
  {
@@ -330,6 +458,10 @@ window.SOMW_DATA=[
   "colors": [
    "#263662",
    "#1b2a51"
+  ],
+  "fields": [
+   "#cfe0f3",
+   "#c7cfe3"
   ]
  },
  {
@@ -341,6 +473,10 @@ window.SOMW_DATA=[
   "colors": [
    "#fb872b",
    "#e6368a"
+  ],
+  "fields": [
+   "#fbc99b",
+   "#f5b8d6"
   ]
  },
  {
@@ -351,6 +487,10 @@ window.SOMW_DATA=[
   "colors": [
    "#1c2a52",
    "#969aa2"
+  ],
+  "fields": [
+   "#ecc3bd",
+   "#dadbe0"
   ]
  },
  {
@@ -361,6 +501,10 @@ window.SOMW_DATA=[
   "colors": [
    "#234d9d",
    "#e3e3e5"
+  ],
+  "fields": [
+   "#c3d2ef",
+   "#e2e9f6"
   ]
  },
  {
@@ -371,6 +515,10 @@ window.SOMW_DATA=[
   "colors": [
    "#e3c4a3",
    "#6b359b"
+  ],
+  "fields": [
+   "#eadcc8",
+   "#d6c3ee"
   ]
  },
  {
@@ -381,6 +529,10 @@ window.SOMW_DATA=[
   "colors": [
    "#222126",
    "#e9b027"
+  ],
+  "fields": [
+   "#e9dcb0",
+   "#f2d27c"
   ]
  },
  {
@@ -391,6 +543,10 @@ window.SOMW_DATA=[
   "colors": [
    "#212025",
    "#222126"
+  ],
+  "fields": [
+   "#f2e2a8",
+   "#ead9c2"
   ]
  },
  {
@@ -401,6 +557,10 @@ window.SOMW_DATA=[
   "colors": [
    "#bce0c2",
    "#0f9369"
+  ],
+  "fields": [
+   "#d4ecd9",
+   "#addfc5"
   ]
  },
  {
@@ -411,6 +571,10 @@ window.SOMW_DATA=[
   "colors": [
    "#9699a1",
    "#212126"
+  ],
+  "fields": [
+   "#d9dbe0",
+   "#e2d6f3"
   ]
  },
  {
@@ -422,6 +586,10 @@ window.SOMW_DATA=[
   "colors": [
    "#fafafb",
    "#811c3e"
+  ],
+  "fields": [
+   "#d9c6ef",
+   "#e6c0cb"
   ]
  },
  {
@@ -432,6 +600,10 @@ window.SOMW_DATA=[
   "colors": [
    "#1c2a52",
    "#c79a6d"
+  ],
+  "fields": [
+   "#c8d1e6",
+   "#e8d6be"
   ]
  },
  {
@@ -442,6 +614,10 @@ window.SOMW_DATA=[
   "colors": [
    "#222126",
    "#fafafb"
+  ],
+  "fields": [
+   "#efc4c0",
+   "#f6b9b4"
   ]
  }
 ];
