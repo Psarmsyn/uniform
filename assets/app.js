@@ -62,17 +62,20 @@
 
   // ---------- outfit text → checklist ----------
   function splitItems(text) {
-    const parts = text.replace(/\s+/g, ' ').trim().split(/(,\s*|\s+on\s+)/i);
+    // protect commas / "on" inside brackets from splitting
+    const safe = text.replace(/\s+/g, ' ').trim().replace(/\(([^)]*)\)/g, m => m.replace(/,/g, '\u0001').replace(/ on /g, ' \u0002 '));
+    const parts = safe.split(/(,\s*|\s+on\s+)/i).map(x => x.replace(/\u0001/g, ',').replace(/\u0002/g, 'on'));
     const chunks = []; // [text, sepBefore]
     for (let i = 0; i < parts.length; i += 2) chunks.push([parts[i].trim(), parts[i - 1] || '']);
     const out = [];
     for (let i = 0; i < chunks.length; i++) {
       let [t] = chunks[i];
       if (!t) continue;
-      while (i + 1 < chunks.length && (t.split(' ').length < 2 || /^or\b/i.test(chunks[i + 1][0]) || /^(and )?(\w+)$/.test(chunks[i + 1][0]) && chunks[i + 1][0].split(' ').length < 2)) {
+      while (i + 1 < chunks.length && (t.split(' ').length < 2 || /^or\b/i.test(chunks[i + 1][0]))) {
         i++; t += chunks[i][1] + chunks[i][0];
       }
-      t = t.replace(/^and\s+/i, '').trim();
+      t = t.replace(/^(and|on)\s+/i, '').replace(/^dress up$/i, '').trim();
+      if (!t) continue;
       out.push(t.charAt(0).toUpperCase() + t.slice(1));
     }
     return out;
@@ -125,7 +128,8 @@
     const order = pref === 's' ? ['s', 'b'] : ['b', 's'];
     const look = String(e.i + 1).padStart(2, '0');
     const rel = relLabel(e);
-    return `
+    return `<div class="detail">
+      <div class="d-head">
       <div class="when">
         <p class="eyebrow">${opts.eyebrow || DAYS[0]}</p>
         <span class="pill ${dayDiff(e.d) === 0 ? 'dark' : ''}">${dayDiff(e.d) >= 0 ? '<span class="dot"></span>' : ''}${rel}</span>
@@ -134,7 +138,8 @@
         <span class="num">${e.d.getDate()}</span>
         <span class="meta"><b>${MONTHS[e.m]}</b><span>Sunday · 2027</span></span>
       </div>
-      <div class="stage" data-focus="${pref === 'both' ? '' : pref}" style="${tint(e)}">
+      </div>
+      <div class="d-stage"><div class="stage" data-focus="${pref === 'both' ? '' : pref}" style="${tint(e)}">
         <div class="stage-bg"></div>
         <div class="stage-meta"><span>${isEvent ? 'Special service' : 'Uniform'}</span><span class="look">No. ${look}</span></div>
         <div class="figures"><img src="${imgSrc(e)}" alt="Uniform illustration for ${fmtShort(e)}: brothers on the left, sisters on the right" ${opts.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>
@@ -144,13 +149,15 @@
           <button data-f="b" aria-pressed="${pref === 'b'}">Brothers</button>
           <button data-f="s" aria-pressed="${pref === 's'}">Sisters</button>
         </div>
-      </div>
+      </div></div>
+      <div class="d-body">
       <div class="outfits">
         ${isEvent ? eventCard(e) : order.map(w => outfitCard(e, w)).join('')}
       </div>
       ${e.note ? `<div class="note">${ICON_INFO}<span>${esc(e.note)}</span></div>` : ''}
       ${isEvent && e.date === '2027-01-03' ? `<div class="note">${ICON_INFO}<span>Colours and styles shown are examples.</span></div>` : ''}
-    `;
+      </div>
+    </div>`;
   }
   function eventCard(e) {
     const [title, attire] = e.event.split(' · ');
@@ -200,7 +207,7 @@
     let k = 0;
     const html = `
       <div class="month-title"><h2>${MONTHS[curMonth]}</h2><span>${list.length} Sundays</span></div>
-      ${list.map(e => {
+      <div class="sundays">${list.map(e => {
         const past = e.d < TODAY, next = NEXT && e.i === NEXT.i;
         const badge = next ? `<span class="badge">${relLabel(e)}</span>` : past ? '<span class="badge past">Done</span>' : !e.brothers ? '<span class="badge ev">Special</span>' : '';
         const rows = e.brothers
@@ -212,7 +219,7 @@
         </button>`;
       }).join('')}
       ${fest ? `<div class="festival" style="--i:${k}"><span class="star">✦</span><span><b>${fest.title}</b><span>${fest.sub}</span></span></div>` : ''}
-      `;
+      </div>`;
     const st = $('#monthStage');
     st.innerHTML = `<div class="${dir ? (dir > 0 ? 'month-anim-l' : 'month-anim-r') : ''}">${html}</div>`;
     renderChips();
@@ -243,16 +250,18 @@
 
   // ---------- RULES view ----------
   function renderRules() {
-    $('#view-rules').innerHTML = `
+    $('#view-rules').innerHTML = `<div class="rules-grid">
       <div class="rules-hero">
         <p class="eyebrow">Rules for every service</p>
         <h1>Dressed to <em>minister.</em></h1>
                 <img src="assets/img/cover.webp" alt="Choir members in a range of roster uniforms" loading="lazy">
       </div>
+      <div class="rules-side">
       <div class="panel">${RULES.map((r, i) => `<div class="rule"><span class="n">0${i + 1}</span><div><h3>${r[0]}</h3><p>${r[1]}</p></div></div>`).join('')}</div>
       <div class="sec-h"><h2>Still to be confirmed</h2></div>
       <div class="panel">${TBC.map(t => `<div class="tbc"><span class="dt">${t[0]}</span><span>${t[1]}<small>${t[2]}</small></span><span class="tag wait">${t[3]}</span></div>`).join('')}</div>
-      <p class="blessing">God bless us all as we comply.</p>`;
+      <p class="blessing">God bless us all as we comply.</p>
+      </div></div>`;
   }
 
   // ---------- sheet ----------
@@ -275,7 +284,13 @@
     if (!fromPop && history.state && history.state.sheet != null) history.back();
   }
   window.addEventListener('popstate', () => closeSheet(true));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') return closeSheet();
+    if (sheet.classList.contains('is-open') || !$('#view-months').classList.contains('is-active')) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const i = monthList.indexOf(curMonth) + (e.key === 'ArrowRight' ? 1 : -1);
+    if (i >= 0 && i < monthList.length) goMonth(monthList[i], e.key === 'ArrowRight' ? 1 : -1);
+  });
   // drag down to close
   (() => {
     const panel = $('.sheet-panel'), body = $('#sheetBody');
@@ -320,7 +335,7 @@
         $$('button', s).forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
         s.closest('.stage').dataset.focus = f === 'both' ? '' : f;
         // bring the chosen card to the top
-        const wrap = s.closest('.stage').nextElementSibling;
+        const wrap = $('.outfits', s.closest('.detail'));
         const card = wrap && $(`.outfit[data-who="${f}"]`, wrap);
         if (card && wrap.firstElementChild !== card) {
           const first = wrap.firstElementChild.getBoundingClientRect().top;
