@@ -428,3 +428,4 @@ main{padding-top:calc(var(--top) + var(--st))}
 }
 @media (min-width:1024px){ .installbar{bottom:24px} }
 @media (hover:hover) and (pointer:fine){ .act:hover{background:#faf9f7} }
+.event .ev-sub{margin-top:8px}

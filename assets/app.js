@@ -14,7 +14,7 @@
     ['Adjustments', 'All uniforms listed here are subject to adjustment by the uniform team.']
   ];
   const TBC = [
-    ['Jan 10', 'Oasis Thanksgiving', 'Dress Royal', 'To be confirmed'],
+    ['Jan 10', 'Oasis Thanksgiving', 'Dress Royal (Traditional Attire)', 'To be confirmed'],
     ['Feb', 'Hallelujah Challenge Festival', 'Festival uniform', 'To be communicated'],
     ['Mar 21', 'Brothers’ tie', 'With powder blue suit and black shirt', 'To be given'],
     ['May 16', 'Sisters’ yellow beret', 'With monochrome skirt', 'Tentative'],
@@ -223,11 +223,12 @@
   function eventBlock(e) {
     const [title, attire] = e.event.split(' · ');
     const m = title.match(/^(.*?)\s*\((.*)\)$/);
-    return `<div class="event"><p>${esc(m ? m[1] : title)}</p><h2>${esc(attire || (m ? m[2] : ''))}</h2></div>`;
+    const am = attire && attire.match(/^(.*?)\s*\((.*)\)$/);
+    return `<div class="event"><p>${esc(m ? m[1] : title)}</p><h2>${esc(am ? am[1] : attire || (m ? m[2] : ''))}</h2>${am ? `<p class="ev-sub">${esc(am[2])}</p>` : ''}</div>`;
   }
   function kitHTML(e) {
     const order = store.get('focus', 'both') === 's' ? ['s', 'b'] : ['b', 's'];
-    const notes = [e.note, e.date === '2027-01-03' && 'Colours and styles shown are examples.'].filter(Boolean);
+    const notes = [e.note, !e.brothers && 'Colours and styles shown are examples.'].filter(Boolean);
     return `<div class="kit">${e.brothers ? order.map(w => who(e, w)).join('') : eventBlock(e)}</div>
       ${notes.length ? `<div class="notes">${notes.map(n => `<p class="note">${esc(n)}</p>`).join('')}</div>` : ''}
       ${acts(e)}`;

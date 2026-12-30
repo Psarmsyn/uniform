@@ -17,16 +17,16 @@ window.SOMW_DATA=[
  {
   "date": "2027-01-10",
   "img": "image3",
-  "event": "Oasis Thanksgiving · Dress Royal",
+  "event": "Oasis Thanksgiving · Dress Royal (Traditional Attire)",
   "brothers": null,
   "sisters": null,
   "colors": [
-   "#98949c",
-   "#98959d"
+   "#5a2d8c",
+   "#c99a2e"
   ],
   "fields": [
-   "#d9cdea",
-   "#ecdcb8"
+   "#dcd0ec",
+   "#f1e1b4"
   ]
  },
  {
