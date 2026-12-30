@@ -14,7 +14,6 @@
     ['Adjustments', 'All uniforms listed here are subject to adjustment by the uniform team.']
   ];
   const TBC = [
-    ['Jan 10', 'Oasis Thanksgiving', 'Dress Royal (Traditional Attire)', 'To be confirmed'],
     ['Feb', 'Hallelujah Challenge Festival', 'Festival uniform', 'To be communicated'],
     ['Mar 21', 'Brothers’ tie', 'With powder blue suit and black shirt', 'To be given'],
     ['May 16', 'Sisters’ yellow beret', 'With monochrome skirt', 'Tentative'],
